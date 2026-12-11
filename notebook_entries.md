@@ -502,11 +502,13 @@ Full settings and outputs are documented in [`docs/racing_and_motifs.md`](https:
 * Aadharsh is taking over integration: merging his code with Rishi's and Deshna's, with a fine-grained on/off flag for each part, like he did for RAG. My `LLMGE_RACING`, `LLMGE_DEDUPE` and `LLMGE_MOTIFS` flags already follow that pattern.
 
 ## Individual Work
-**Controlled experiment harness** ([`tools/local_racing_experiment.py`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/quantum-iris/tools/local_racing_experiment.py)): the pilot was one run per arm, and each LLM run mixes racing's effect with LLM noise. To test racing on its own with many paired seeds, I built a harness where everything except the mutation operator is the real pipeline:
-* training, scoring and data come straight from [`sota/QuantumVQC/network.py`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/d5203ee/sota/QuantumVQC/network.py) (each start is [`train_start()`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/quantum-iris/tools/local_racing_experiment.py#L155)) (COBYLA, early stopping, start *k* uses seed 42 + *k*)
+All of the controlled-experiment code, results and slides from November and December are in commit [`a1c6d6d`](https://github.com/eshaandixit/llm-guided-evolution-fork/commit/a1c6d6d).
+
+**Controlled experiment harness** ([`tools/local_racing_experiment.py`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/a1c6d6d/tools/local_racing_experiment.py)): the pilot was one run per arm, and each LLM run mixes racing's effect with LLM noise. To test racing on its own with many paired seeds, I built a harness where everything except the mutation operator is the real pipeline:
+* training, scoring and data come straight from [`sota/QuantumVQC/network.py`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/d5203ee/sota/QuantumVQC/network.py) (each start is [`train_start()`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/a1c6d6d/tools/local_racing_experiment.py#L155)) (COBYLA, early stopping, start *k* uses seed 42 + *k*)
 * mutations are random block edits (EXAQC-style) instead of LLM calls, so the only difference between arms is how many trainings each circuit gets
-* NSGA-II selection ([DEAP `selNSGA2`](https://deap.readthedocs.io/en/master/api/tools.html), [`nsga2()`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/quantum-iris/tools/local_racing_experiment.py#L317)), population 12, 12 children per generation, crossover probability 0.3, each mutation changes 1–2 blocks
-* each circuit is a genome of 6 blocks ([`BLOCKS`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/quantum-iris/tools/local_racing_experiment.py#L40), built into Qiskit by [`build()`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/quantum-iris/tools/local_racing_experiment.py#L106)): feature map, rotation, entangler, two-qubit gate, number of layers and a final rotation layer, giving **1,920 possible circuits**
+* NSGA-II selection ([DEAP `selNSGA2`](https://deap.readthedocs.io/en/master/api/tools.html), [`nsga2()`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/a1c6d6d/tools/local_racing_experiment.py#L317)), population 12, 12 children per generation, crossover probability 0.3, each mutation changes 1–2 blocks
+* each circuit is a genome of 6 blocks ([`BLOCKS`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/a1c6d6d/tools/local_racing_experiment.py#L40), built into Qiskit by [`build()`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/a1c6d6d/tools/local_racing_experiment.py#L106)): feature map, rotation, entangler, two-qubit gate, number of layers and a final rotation layer, giving **1,920 possible circuits**
 
 ```python
 BLOCKS = {
@@ -526,7 +528,7 @@ Seed check: the harness gives the seed exactly the same per-start accuracies as 
 | Issue | Solution |
 |----|----|
 | Racing's effect is mixed with LLM noise in full runs | Random block edits replace the LLM, so the arms differ only in how many trainings each circuit gets |
-| Unused layer blocks could be "mutated" with no effect | [`active()`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/quantum-iris/tools/local_racing_experiment.py#L81) excludes blocks for layers the circuit doesn't use |
+| Unused layer blocks could be "mutated" with no effect | [`active()`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/a1c6d6d/tools/local_racing_experiment.py#L81) excludes blocks for layers the circuit doesn't use |
 | Need to trust that the harness scores like the pipeline | Seed check: identical per-start accuracies to `network.py` |
 
 ### How to Reproduce
@@ -576,13 +578,13 @@ python tools/local_racing_experiment.py --pairs 1 --budget 300 --space small --o
 ## Individual Work
 **Experiment design (equal compute):**
 * Both arms start from the same generation 0 and stop after the same budget of **3,000 training starts**. The baseline trains every circuit 10 times; racing trains 3, then adds 3 at a time up to 10 while ±2 standard errors could change the circuit's Pareto rank.
-* At the end ([`run_one()`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/quantum-iris/tools/local_racing_experiment.py#L368)), every final front circuit is re-trained on **10 fresh starts** that neither arm saw (seeds offset by 1,000), so racing gets no credit for lucky 3-start estimates.
-* Hypervolume ([`hypervolume()`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/quantum-iris/tools/local_racing_experiment.py#L189)) uses the reference point (error 1.0, 100 gates), normalized to 0–1.
+* At the end ([`run_one()`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/a1c6d6d/tools/local_racing_experiment.py#L368)), every final front circuit is re-trained on **10 fresh starts** that neither arm saw (seeds offset by 1,000), so racing gets no credit for lucky 3-start estimates.
+* Hypervolume ([`hypervolume()`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/a1c6d6d/tools/local_racing_experiment.py#L189)) uses the reference point (error 1.0, 100 gates), normalized to 0–1.
 * Hypothesis test: one-sided paired t-test on re-scored hypervolume, one pair per seed, reject H₀ if p < 0.05. I also report a sign test and a 95% confidence interval.
 
 **Runs:** 10 seed pairs (20 runs) in the small space. Each training start takes 0.13–0.35 seconds, so a full pair finishes in minutes.
 
-**Analysis** ([`tools/local_racing_analysis.py`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/quantum-iris/tools/local_racing_analysis.py)): paired statistics, hypervolume at fixed training budgets (500, 1,000, … 3,000 starts), circuits scored, and the optimism check (re-scored error minus in-run error).
+**Analysis** ([`tools/local_racing_analysis.py`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/a1c6d6d/tools/local_racing_analysis.py)): paired statistics, hypervolume at fixed training budgets (500, 1,000, … 3,000 starts), circuits scored, and the optimism check (re-scored error minus in-run error).
 
 ### How to Reproduce
 ```bash
@@ -651,7 +653,7 @@ Each run writes one JSON (`<arm>_s<seed>.json`) with per-generation starts, hype
 * Racing is not fooled by its own noisy estimates: re-scored errors came out slightly *better* than in-run errors for both arms (−0.003 baseline, −0.020 racing).
 * Most accurate circuit: 44 gates, 90.3% validation and 83.0% test accuracy over the 10 fresh starts.
 
-**Plot fix** ([`hv_at()`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/quantum-iris/tools/local_racing_analysis.py)): the first version of the hypervolume curve counted zero before generation 0 finished, which inflated the area under the curve. Points before generation 0 are now left blank. With that fixed, area under the curve was not significant (p = 0.07), so I only report fixed-budget checkpoints.
+**Plot fix** ([`hv_at()`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/a1c6d6d/tools/local_racing_analysis.py)): the first version of the hypervolume curve counted zero before generation 0 finished, which inflated the area under the curve. Points before generation 0 are now left blank. With that fixed, area under the curve was not significant (p = 0.07), so I only report fixed-budget checkpoints.
 
 **Next:** the small space can be searched almost exhaustively in 3,000 starts, so both arms are bound to converge. A bigger space should show whether racing's extra circuits matter more when the search can't cover everything.
 
@@ -702,7 +704,7 @@ Results: `experiments/local_racing/analysis.json`; figures: `experiments/local_r
 * We'll focus on integration before the next experiments so everyone runs the same version of the code.
 
 ## Individual Work
-**Big search space (~52 million circuits,** [`BLOCKS_BIG`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/quantum-iris/tools/local_racing_experiment.py#L54)**):** every layer now gets its own rotation and entangler block (`rot1`–`rot4`, `ent1`–`ent4`), plus an option to re-upload the features before each layer after the first. Blocks for layers that aren't used are skipped by mutation. The seed is the same circuit in both spaces and gets the same scores (70.0%, 66.7%, 80.0%, 28 gates).
+**Big search space (~52 million circuits,** [`BLOCKS_BIG`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/a1c6d6d/tools/local_racing_experiment.py#L54)**):** every layer now gets its own rotation and entangler block (`rot1`–`rot4`, `ent1`–`ent4`), plus an option to re-upload the features before each layer after the first. Blocks for layers that aren't used are skipped by mutation. The seed is the same circuit in both spaces and gets the same scores (70.0%, 66.7%, 80.0%, 28 gates).
 
 ```python
 SEED_BIG = ("ry", "cx", 2, False, False) + ("ry_rz",) * 4 + ("ring",) * 4
@@ -769,7 +771,7 @@ python tools/local_compare.py experiments/local_big
 * Aadharsh and Rishi are pooling their baseline vs all-on pairs.
 
 ## Individual Work
-**Motif library, controlled test:** I added two arms to the big-space experiment, motifs and racing + motifs, to test the library's selection rules separately from the LLM. The rules mirror [`src/motif_library.py`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/cb51da7/src/motif_library.py) and are implemented in the harness's [`mutate()` and `rebuild_library()`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/quantum-iris/tools/local_racing_experiment.py#L238-L316):
+**Motif library, controlled test:** I added two arms to the big-space experiment, motifs and racing + motifs, to test the library's selection rules separately from the LLM. The rules mirror [`src/motif_library.py`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/cb51da7/src/motif_library.py) and are implemented in the harness's [`mutate()` and `rebuild_library()`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/a1c6d6d/tools/local_racing_experiment.py#L238-L316):
 * a block counts as evidence if it appears in a circuit of Pareto rank ≤ 1, or if an edit that wrote it improved on its parent
 * each parent-to-child change is weighted by n_parent·n_child / (n_parent + n_child), so edits measured with more starts count more
 * motifs are rebuilt from generation 2, every 2 generations, at most 12 kept, up to 3 offered per block
@@ -843,7 +845,7 @@ python tools/local_figures.py                           # slides/local_motifs_fo
 * Everyone is finishing their sections of the final presentation.
 
 ## Individual Work
-**Final presentation slides** ([`tools/build_final_slides.py`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/quantum-iris/tools/build_final_slides.py)): a script that builds my section from the team deck's own slides, so fonts, colors and layout match:
+**Final presentation slides** ([`tools/build_final_slides.py`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/a1c6d6d/tools/build_final_slides.py)): a script that builds my section from the team deck's own slides, so fonts, colors and layout match:
 * **Racing** and **Motif Library** overview slides with the midterm pilot and final results
 * **Baseline vs Racing** hypothesis, hypervolume and decision slides, in the same format as the team's other experiments
 * **Motif Library: Controlled Test** with the four-arm comparison
@@ -865,7 +867,7 @@ python tools/local_figures.py                           # slides/local_motifs_fo
 
 My rows use the one-sided Welch's t-test. The team rows are LLM runs and mine are controlled runs, so the verdicts compare but the raw hypervolumes don't.
 
-**Welch's t-test (team standard):** my main tests used a paired t-test, since each pair shares generation 0. To match the team's protocol, I reran every comparison with the one-sided Welch's t-test ([`tools/local_welch_seed.py`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/quantum-iris/tools/local_welch_seed.py), results in `experiments/welch_seed.json`). The verdicts don't change:
+**Welch's t-test (team standard):** my main tests used a paired t-test, since each pair shares generation 0. To match the team's protocol, I reran every comparison with the one-sided Welch's t-test ([`tools/local_welch_seed.py`](https://github.com/eshaandixit/llm-guided-evolution-fork/blob/a1c6d6d/tools/local_welch_seed.py), results in `experiments/welch_seed.json`). The verdicts don't change:
 
 | Comparison (re-scored hypervolume) | Means | Paired p | Welch p | t (df) | Hedges' g |
 |----|----|----|----|----|----|
