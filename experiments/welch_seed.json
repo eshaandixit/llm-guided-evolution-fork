@@ -1,0 +1,139 @@
+{
+ "seed": {
+  "gates": 28,
+  "fresh_val_acc": 0.7433333333333334
+ },
+ "small": {
+  "welch": {
+   "racing_vs_baseline": {
+    "test_mean": 0.7479199999999999,
+    "control_mean": 0.7446733333333333,
+    "t": 0.4360369435588341,
+    "df": 15.238820636054955,
+    "p_one_sided": 0.3344619240128067,
+    "hedges_g": 0.18676214299131796
+   }
+  },
+  "seed": {
+   "racing": {
+    "runs": 10,
+    "runs_dominating_seed": 10,
+    "mean_front_circuits_dominating": 4.7,
+    "mean_best_acc_at_seed_size": 0.8333333333333334,
+    "mean_fewest_gates_as_accurate": 12.0
+   },
+   "baseline": {
+    "runs": 10,
+    "runs_dominating_seed": 10,
+    "mean_front_circuits_dominating": 3.5,
+    "mean_best_acc_at_seed_size": 0.8299999999999998,
+    "mean_fewest_gates_as_accurate": 15.8
+   }
+  },
+  "fewest_gates_welch": {
+   "racing_vs_baseline": {
+    "test_mean": 12.0,
+    "control_mean": 15.8,
+    "test_runs_at_12": 10,
+    "control_runs_at_12": 5,
+    "p_one_sided_fewer": 0.007885690372018488
+   }
+  }
+ },
+ "big": {
+  "welch": {
+   "racing_vs_baseline": {
+    "test_mean": 0.8088700000000001,
+    "control_mean": 0.8076733333333334,
+    "t": 0.09860903225507582,
+    "df": 17.400359010653265,
+    "p_one_sided": 0.4612878932287149,
+    "hedges_g": 0.04223594916510334
+   },
+   "motifs_vs_baseline": {
+    "test_mean": 0.78595,
+    "control_mean": 0.8076733333333334,
+    "t": -1.6353718377040876,
+    "df": 16.32506897232288,
+    "p_one_sided": 0.9394483607877082,
+    "hedges_g": -0.7004579623562434
+   },
+   "racing_motifs_vs_baseline": {
+    "test_mean": 0.7988866666666665,
+    "control_mean": 0.8076733333333334,
+    "t": -0.6749472421822492,
+    "df": 16.582750683684047,
+    "p_one_sided": 0.7454943147825479,
+    "hedges_g": -0.2890915442329452
+   },
+   "racing_motifs_vs_racing": {
+    "test_mean": 0.7988866666666665,
+    "control_mean": 0.8088700000000001,
+    "t": -0.711617300479473,
+    "df": 17.77373006200078,
+    "p_one_sided": 0.7570311383290297,
+    "hedges_g": -0.3047979626279315
+   }
+  },
+  "seed": {
+   "racing": {
+    "runs": 10,
+    "runs_dominating_seed": 10,
+    "mean_front_circuits_dominating": 4.9,
+    "mean_best_acc_at_seed_size": 0.8823333333333334,
+    "mean_fewest_gates_as_accurate": 12.0
+   },
+   "racing_motifs": {
+    "runs": 10,
+    "runs_dominating_seed": 10,
+    "mean_front_circuits_dominating": 3.5,
+    "mean_best_acc_at_seed_size": 0.869,
+    "mean_fewest_gates_as_accurate": 13.4
+   },
+   "baseline": {
+    "runs": 10,
+    "runs_dominating_seed": 10,
+    "mean_front_circuits_dominating": 4.4,
+    "mean_best_acc_at_seed_size": 0.9086666666666667,
+    "mean_fewest_gates_as_accurate": 13.2
+   },
+   "motifs": {
+    "runs": 10,
+    "runs_dominating_seed": 10,
+    "mean_front_circuits_dominating": 3.7,
+    "mean_best_acc_at_seed_size": 0.8543333333333333,
+    "mean_fewest_gates_as_accurate": 14.2
+   }
+  },
+  "fewest_gates_welch": {
+   "racing_vs_baseline": {
+    "test_mean": 12.0,
+    "control_mean": 13.2,
+    "test_runs_at_12": 10,
+    "control_runs_at_12": 8,
+    "p_one_sided_fewer": 0.08392532802853754
+   },
+   "motifs_vs_baseline": {
+    "test_mean": 14.2,
+    "control_mean": 13.2,
+    "test_runs_at_12": 6,
+    "control_runs_at_12": 8,
+    "p_one_sided_fewer": 0.7889854691234911
+   },
+   "racing_motifs_vs_baseline": {
+    "test_mean": 13.4,
+    "control_mean": 13.2,
+    "test_runs_at_12": 8,
+    "control_runs_at_12": 8,
+    "p_one_sided_fewer": 0.563232034493355
+   },
+   "racing_motifs_vs_racing": {
+    "test_mean": 13.4,
+    "control_mean": 12.0,
+    "test_runs_at_12": 8,
+    "control_runs_at_12": 10,
+    "p_one_sided_fewer": 0.9136574551852307
+   }
+  }
+ }
+}

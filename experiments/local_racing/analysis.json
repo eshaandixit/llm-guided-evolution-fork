@@ -1,0 +1,220 @@
+{
+ "pairs": 10,
+ "budget_starts": 3000,
+ "hv_rescored": {
+  "baseline_mean": 0.7446733333333333,
+  "racing_mean": 0.7479199999999999,
+  "racing_wins": 7,
+  "ties": 1,
+  "pairs": 10,
+  "mean_gain": 0.0032466666666666312,
+  "ci95": [
+   -0.008792927308776566,
+   0.015286260642109827
+  ],
+  "p_one_sided": 0.2784655566122019,
+  "p_sign": 0.08984375
+ },
+ "hv_equal_budget": {
+  "baseline_mean": 0.7575000000000001,
+  "racing_mean": 0.7602503703703704,
+  "racing_wins": 7,
+  "ties": 0,
+  "pairs": 10,
+  "mean_gain": 0.002750370370370381,
+  "ci95": [
+   -0.010770681599477304,
+   0.016271422340218066
+  ],
+  "p_one_sided": 0.3281602295847416,
+  "p_sign": 0.171875
+ },
+ "generations": {
+  "baseline": 42.2,
+  "racing": 90.3
+ },
+ "circuits_scored": {
+  "baseline_mean": 301.2,
+  "racing_mean": 455.3,
+  "racing_wins": 10,
+  "ties": 0,
+  "pairs": 10,
+  "mean_gain": 154.1,
+  "ci95": [
+   141.85065163340704,
+   166.34934836659295
+  ],
+  "p_one_sided": 1.9874351920264844e-10,
+  "p_sign": 0.0009765625
+ },
+ "hv_by_budget": {
+  "500": {
+   "baseline_mean": 0.70143,
+   "racing_mean": 0.7162655555555555,
+   "racing_wins": 8,
+   "ties": 0,
+   "pairs": 10,
+   "mean_gain": 0.014835555555555524,
+   "ci95": [
+    0.00197775271505448,
+    0.027693358396056567
+   ],
+   "p_one_sided": 0.014132687105381984,
+   "p_sign": 0.0546875
+  },
+  "1000": {
+   "baseline_mean": 0.7292099999999999,
+   "racing_mean": 0.7344674074074075,
+   "racing_wins": 7,
+   "ties": 0,
+   "pairs": 10,
+   "mean_gain": 0.005257407407407366,
+   "ci95": [
+    -0.008331422528633524,
+    0.018846237343448258
+   ],
+   "p_one_sided": 0.2021056414947465,
+   "p_sign": 0.171875
+  },
+  "1500": {
+   "baseline_mean": 0.7436999999999999,
+   "racing_mean": 0.7507192592592592,
+   "racing_wins": 7,
+   "ties": 0,
+   "pairs": 10,
+   "mean_gain": 0.007019259259259225,
+   "ci95": [
+    -0.007145444903513789,
+    0.02118396342203224
+   ],
+   "p_one_sided": 0.14565297331455454,
+   "p_sign": 0.171875
+  },
+  "2000": {
+   "baseline_mean": 0.7479699999999999,
+   "racing_mean": 0.7507048148148149,
+   "racing_wins": 7,
+   "ties": 0,
+   "pairs": 10,
+   "mean_gain": 0.0027348148148148344,
+   "ci95": [
+    -0.012769685661829636,
+    0.018239315291459304
+   ],
+   "p_one_sided": 0.3495908928285181,
+   "p_sign": 0.171875
+  },
+  "2500": {
+   "baseline_mean": 0.7516766666666668,
+   "racing_mean": 0.7551603703703703,
+   "racing_wins": 7,
+   "ties": 0,
+   "pairs": 10,
+   "mean_gain": 0.0034837037037036556,
+   "ci95": [
+    -0.0117845600188451,
+    0.01875196742625241
+   ],
+   "p_one_sided": 0.30909585157100233,
+   "p_sign": 0.171875
+  },
+  "3000": {
+   "baseline_mean": 0.7575000000000001,
+   "racing_mean": 0.7602503703703704,
+   "racing_wins": 7,
+   "ties": 0,
+   "pairs": 10,
+   "mean_gain": 0.002750370370370381,
+   "ci95": [
+    -0.010770681599477304,
+    0.016271422340218066
+   ],
+   "p_one_sided": 0.3281602295847416,
+   "p_sign": 0.171875
+  }
+ },
+ "starts_per_circuit": {
+  "baseline": 10.0,
+  "racing": 6.613430394140662
+ },
+ "optimism_baseline": -0.003442028985507214,
+ "optimism_racing": -0.02045618789521225,
+ "racing_starts_to_baseline_final_hv": [
+  879,
+  327,
+  1261,
+  2693,
+  1251,
+  2106,
+  null,
+  2732,
+  null,
+  null
+ ],
+ "best": {
+  "baseline": {
+   "most_accurate": {
+    "genome": [
+     "ry_rz",
+     "rx_ry_rz",
+     "all",
+     "cx",
+     2,
+     false
+    ],
+    "gates": 44.0,
+    "starts_in_run": 10,
+    "run_error": 0.07333333333333325,
+    "fresh_val_error": 0.09666666666666668,
+    "fresh_test_acc": 0.8299999999999998
+   },
+   "best_le_28_gates": {
+    "genome": [
+     "rx",
+     "ry",
+     "pairs",
+     "cx",
+     2,
+     true
+    ],
+    "gates": 20.0,
+    "starts_in_run": 10,
+    "run_error": 0.19999999999999996,
+    "fresh_val_error": 0.16666666666666663,
+    "fresh_test_acc": 0.7466666666666667
+   }
+  },
+  "racing": {
+   "most_accurate": {
+    "genome": [
+     "ry_rz",
+     "rx_ry_rz",
+     "all",
+     "cx",
+     2,
+     false
+    ],
+    "gates": 44.0,
+    "starts_in_run": 6,
+    "run_error": 0.08333333333333337,
+    "fresh_val_error": 0.09666666666666668,
+    "fresh_test_acc": 0.8299999999999998
+   },
+   "best_le_28_gates": {
+    "genome": [
+     "rx",
+     "ry",
+     "pairs",
+     "cx",
+     2,
+     true
+    ],
+    "gates": 20.0,
+    "starts_in_run": 10,
+    "run_error": 0.19999999999999996,
+    "fresh_val_error": 0.16666666666666663,
+    "fresh_test_acc": 0.7466666666666667
+   }
+  }
+ }
+}

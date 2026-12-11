@@ -1,0 +1,12 @@
+name=pilot
+started=Thu Oct 15 22:37:27 EDT 2026
+commit=436c162
+runs_per_arm=1
+population=16
+control_generations=4
+control_starts_per_circuit=10
+racing_max_generations=12
+racing_budget_starts=800
+server_job=6288707
+run_jobs=6288708 6288709
+stop_job=6288710

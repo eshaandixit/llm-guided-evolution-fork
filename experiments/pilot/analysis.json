@@ -1,0 +1,291 @@
+{
+ "budget_starts": 550,
+ "ref_gates": 56.0,
+ "control_mean_final_hv": 20.16,
+ "runs": {
+  "control_1": {
+   "arm": "control",
+   "generations": 4,
+   "final_starts": 550,
+   "hv_at_budget": 20.16,
+   "generation_at_budget": 4,
+   "starts_to_reach_control_hv": null,
+   "curve": [
+    [
+     100,
+     20.16
+    ],
+    [
+     200,
+     20.16
+    ],
+    [
+     310,
+     20.16
+    ],
+    [
+     440,
+     20.16
+    ],
+    [
+     550,
+     20.16
+    ]
+   ],
+   "front_at_budget": [
+    [
+     "xXxfAnw5cRz9r5pEFbJLqj5vVdO",
+     0.28,
+     28.0,
+     10
+    ],
+    [
+     "xXx9PK9CEa2g74kxNUygeCPje2s",
+     0.28,
+     28.0,
+     10
+    ],
+    [
+     "xXxNwO2clvkHgVXuncTfEhO3ad0",
+     0.28,
+     28.0,
+     10
+    ],
+    [
+     "xXx4krXzIYvDEyOORiNsYNVYIoR",
+     0.28,
+     28.0,
+     10
+    ],
+    [
+     "xXxBemuUNQnsDF9rXsoeDQHtOGV",
+     0.28,
+     28.0,
+     10
+    ],
+    [
+     "xXxIcNKOQKpSRir7HST6ricvgfX",
+     0.28,
+     28.0,
+     10
+    ],
+    [
+     "xXxe4meblDMFFgZp69El0m5BLwQ",
+     0.28,
+     28.0,
+     10
+    ],
+    [
+     "xXxaHjEpk2wXHZpJsuPc3VEyi0X",
+     0.28,
+     28.0,
+     10
+    ],
+    [
+     "xXxstEn7tJkCLXjJOCKkH74oOiE",
+     0.28,
+     28.0,
+     10
+    ],
+    [
+     "xXxz9BF8s6nCR4FABsLohTG1ocW",
+     0.28,
+     28.0,
+     10
+    ],
+    [
+     "xXxqt6nfES4j5m4m8N0HSV0JQPX",
+     0.28,
+     28.0,
+     10
+    ],
+    [
+     "xXxRW1uKRsOvGZd8h0bvg7NMa9X",
+     0.28,
+     28.0,
+     10
+    ],
+    [
+     "xXxmU037WpaCY9gp7ONzBHGoXrX",
+     0.28,
+     28.0,
+     10
+    ],
+    [
+     "xXxqs6aiSKuxTA9tVFIQbhsql7K",
+     0.28,
+     28.0,
+     10
+    ]
+   ],
+   "rescored": 14,
+   "mean_reported_minus_true_error": -0.016666666666666607,
+   "mean_abs_error_gap": 0.016666666666666607,
+   "hv_at_budget_rescored": 19.693333333333335
+  },
+  "racing_1": {
+   "arm": "racing",
+   "generations": 12,
+   "final_starts": 508,
+   "hv_at_budget": 26.666666666666668,
+   "generation_at_budget": 12,
+   "starts_to_reach_control_hv": 129,
+   "curve": [
+    [
+     27,
+     19.91111111111111
+    ],
+    [
+     60,
+     19.91111111111111
+    ],
+    [
+     96,
+     19.91111111111111
+    ],
+    [
+     129,
+     26.666666666666668
+    ],
+    [
+     156,
+     26.666666666666668
+    ],
+    [
+     183,
+     26.666666666666668
+    ],
+    [
+     250,
+     26.666666666666668
+    ],
+    [
+     315,
+     26.666666666666668
+    ],
+    [
+     348,
+     26.666666666666668
+    ],
+    [
+     385,
+     26.666666666666668
+    ],
+    [
+     426,
+     26.666666666666668
+    ],
+    [
+     456,
+     26.666666666666668
+    ],
+    [
+     508,
+     26.666666666666668
+    ]
+   ],
+   "front_at_budget": [
+    [
+     "xXx8dknihsBNrCEs2qKszu3ARCS",
+     0.16666666666666663,
+     24.0,
+     3
+    ],
+    [
+     "xXxStDia4ZBV44gkSUEppwbCJM7",
+     0.16666666666666663,
+     24.0,
+     3
+    ],
+    [
+     "xXxLUkvsC2AhPoSPEltOicIpELx",
+     0.16666666666666663,
+     24.0,
+     3
+    ],
+    [
+     "xXxaVq2LfaEQqrDIZQTuFIYutYH",
+     0.16666666666666663,
+     24.0,
+     3
+    ],
+    [
+     "xXx4cNJfIMb2R6k7uPuKZGMnzRm",
+     0.16666666666666663,
+     24.0,
+     3
+    ],
+    [
+     "xXxBx0juVB89AFwRH32uayEJaCC",
+     0.16666666666666663,
+     24.0,
+     3
+    ],
+    [
+     "xXxL4YxRPsGqdwBYWYsH9MLMNyC",
+     0.16666666666666663,
+     24.0,
+     3
+    ],
+    [
+     "xXxf4ZiGwGbL3KDDqq7Z7Yz52gK",
+     0.16666666666666663,
+     24.0,
+     3
+    ],
+    [
+     "xXxrrRLuwKckkXNIUlMsyHgn8wN",
+     0.16666666666666663,
+     24.0,
+     3
+    ],
+    [
+     "xXxb2gJ426vmETsMUM2K3kz0BkJ",
+     0.16666666666666663,
+     24.0,
+     3
+    ],
+    [
+     "xXxoLiWjBd029XxPJkUQcoGkDXb",
+     0.16666666666666663,
+     24.0,
+     3
+    ],
+    [
+     "xXx3HctkGSQcgqJG1cW0LLEdsLk",
+     0.16666666666666663,
+     24.0,
+     3
+    ],
+    [
+     "xXxMBw9nO2D1i3y0kRlhk8IaFrH",
+     0.16666666666666663,
+     24.0,
+     3
+    ],
+    [
+     "xXxpAYZHOz9yldh7VAf7oIJqWfa",
+     0.16666666666666663,
+     24.0,
+     3
+    ],
+    [
+     "xXxsXGKJHqKKEFkpyijA05E9lkl",
+     0.16666666666666663,
+     24.0,
+     3
+    ],
+    [
+     "xXxSL1vyaPrYxro8KWwAi4EeyPw",
+     0.16666666666666663,
+     24.0,
+     3
+    ]
+   ],
+   "rescored": 16,
+   "mean_reported_minus_true_error": -0.010000000000000009,
+   "mean_abs_error_gap": 0.010000000000000009,
+   "hv_at_budget_rescored": 26.346666666666668
+  }
+ }
+}
